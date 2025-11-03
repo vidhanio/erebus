@@ -11,10 +11,15 @@
   config = lib.mkIf config.erebus.programs.dms.enable {
     home-manager.sharedModules = [
       {
-        imports = [ inputs.dankMaterialShell.homeModules.dankMaterialShell.default ];
+        imports = with inputs.dankMaterialShell.homeModules.dankMaterialShell; [
+          default
+          niri
+        ];
 
         programs.dankMaterialShell = {
           enable = true;
+
+          niri.enableSpawn = lib.mkIf config.programs.niri.enable true;
 
           # Core features
           enableSystemd = true; # Systemd service for auto-start
