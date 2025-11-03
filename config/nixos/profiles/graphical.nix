@@ -13,6 +13,7 @@
       desktop = {
         gnome.enable = true; # TODO: this is enabled bc im still using gdm. need to seperate.
         sway.enable = true;
+        niri.enable = true;
       };
       system = {
         fonts.enable = true;
